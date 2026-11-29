@@ -2,6 +2,9 @@
 
 Para recriar o ambiente de uma instalação ou build, use o perfil indicado em [Dependências reproduzíveis](DEPENDENCIAS.md).
 
+Use `python -B versao_entrega.py` para conferir a tag da entrega e o commit do
+checkout a distribuir. Veja o [padrão de versionamento](../nunes-hub/MANUTENCAO.md#versionamento-das-entregas).
+
 Console local que consulta OPs do arquivo `ordem_producao.txt` e executa a
 sequência existente de alteração de fluxo no Sisplan da empresa **002**, tela
 `FacMov3`, parte **00**. Os códigos de fluxo 70, 19 e 49 continuam ignorados.
