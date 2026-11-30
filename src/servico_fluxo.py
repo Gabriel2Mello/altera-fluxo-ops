@@ -1,6 +1,7 @@
 """Interrompe o lote em efeitos incertos e reconcilia apenas por leitura."""
 import json
 
+from incidentes_nunes import registrar as registrar_incidente
 from src.banco import ConfirmacaoError
 from src.metricas import publicar_metricas
 
@@ -30,7 +31,11 @@ def executar(itens, diario, banco, sisplan, informar=print):
             banco.confirmar(antes)
             diario.atualizar(item, 'concluido', motivo='Fluxo, setores e marcador de alteração conferidos no banco.')
         except BaseException:
-            diario.atualizar(item, 'incerto', motivo='Envio sem confirmação durável. Conferir no banco antes de continuar.')
+            try:
+                diario.atualizar(item, 'incerto',
+                                 motivo='Envio sem confirmação durável. Conferir no banco antes de continuar.')
+            finally:
+                registrar_incidente('fluxo_incerto')
             raise
         publicar_metricas(diario, informar, identificador=item['id'])
         informar(f"OP {item['numero']}: alteração confirmada no banco.")
